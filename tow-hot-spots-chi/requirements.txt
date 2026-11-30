@@ -9,3 +9,4 @@ plotly>=5.20
 pydeck>=0.9
 fastapi>=0.110
 uvicorn[standard]>=0.29
+scikit-learn==1.9.1
