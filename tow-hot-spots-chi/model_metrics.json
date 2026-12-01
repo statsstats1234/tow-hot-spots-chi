@@ -1,0 +1,39 @@
+{
+  "classifier": {
+    "roc_auc": 0.6789588825995678,
+    "pr_auc": 0.03515707528712328,
+    "pr_auc_baseline": 0.018420375611011064,
+    "brier": 0.018058065678115343,
+    "brier_baseline": 0.01827930741361177,
+    "top_decile_hit_rate": 0.04374678332475553,
+    "top_decile_lift": 2.374912664571575
+  },
+  "regressor": {
+    "mae": 0.05972580668652976,
+    "mae_baseline": 0.07840322821009421,
+    "poisson_deviance": 0.2448429451653819,
+    "poisson_deviance_baseline": 0.2658596230599734
+  },
+  "n_train_rows": 56615,
+  "n_test_rows": 19435,
+  "test_positive_rate": 0.018420375611011064,
+  "train_days": 67,
+  "test_days": 23,
+  "features": [
+    "lat",
+    "lon",
+    "dow",
+    "month",
+    "dom",
+    "density",
+    "nbr_density",
+    "ward",
+    "sweep_today",
+    "sweep_next_day"
+  ],
+  "n_events": 3629,
+  "date_range": [
+    "2026-09-02",
+    "2026-11-30"
+  ]
+}
