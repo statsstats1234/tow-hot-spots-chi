@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: tow-hot-spots-api
+    runtime: python
+    plan: free            # free plan = ephemeral disk: subscriptions reset on restart. See README "Deploy".
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - {key: PYTHON_VERSION, value: "3.12.3"}
+      - {key: CRON_SECRET, generateValue: true}
+      - {key: PUBLIC_URL, sync: false}          # your Streamlit URL
+      - {key: SODA_APP_TOKEN, sync: false}
+      - {key: SMTP_HOST, sync: false}
+      - {key: SMTP_USER, sync: false}
+      - {key: SMTP_PASS, sync: false}
+      - {key: TWILIO_SID, sync: false}
+      - {key: TWILIO_TOKEN, sync: false}
+      - {key: TWILIO_FROM, sync: false}
+      - {key: TELEGRAM_BOT_TOKEN, sync: false}
+      - {key: TELEGRAM_CHANNEL_ID, sync: false}
+      - {key: DISCORD_WEBHOOK_URL, sync: false}
+      - {key: SLACK_WEBHOOK_URL, sync: false}
+    # For durable subscriptions (paid): add  disk: {name: data, mountPath: /data, sizeGB: 1}  and set TOW_DB=/data/tow_hotspots.db
